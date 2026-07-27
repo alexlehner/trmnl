@@ -37,7 +37,6 @@
   {% assign window_start_epoch = agenda_now_local_epoch %}
   {% assign window_end_epoch = window_start_epoch | plus: 604800 %}
   {% assign window_end_date = window_end_epoch | date: "%Y-%m-%d" %}
-  {% assign last_rendered_date = "" %}
   {% assign displayed_count = 0 %}
   {% assign sources = "" %}
   {% if agenda_has_events %}
@@ -45,10 +44,11 @@
   {% endif %}
 
   {% if agenda_has_events %}
-  {% for event in agenda_events %}
-        {% if event.start_date > window_end_date %}
-          {% break %}
-        {% endif %}
+  {% assign day_cursor_epoch = window_start_epoch %}
+  {% for day_offset in (0..7) %}
+    {% assign loop_date = day_cursor_epoch | date: "%Y-%m-%d" %}
+    {% assign date_header_rendered = false %}
+    {% for event in agenda_events %}
         {% assign event_end_epoch = event.end | date: "%s" | plus: 0 %}
         {% assign should_render_event = false %}
         {% if event_end_epoch > agenda_now_utc_epoch %}
@@ -68,15 +68,17 @@
             {% if event.start_date < window_start_date %}
               {% assign display_date = window_start_date %}
             {% endif %}
-            {% assign displayed_count = displayed_count | plus: 1 %}
-            {% if display_date != last_rendered_date %}
-              {% assign last_rendered_date = display_date %}
-              <span class="{{ agenda_label_class }}">{{ display_date | date: "%A, %B %-d, %Y" }}</span>
+            {% if display_date == loop_date %}
+              {% assign should_render_event = true %}
             {% endif %}
-            {% assign should_render_event = true %}
           {% endif %}
         {% endif %}
         {% if should_render_event %}
+        {% assign displayed_count = displayed_count | plus: 1 %}
+        {% unless date_header_rendered %}
+          {% assign date_header_rendered = true %}
+          <span class="{{ agenda_label_class }}">{{ display_date | date: "%A, %B %-d, %Y" }}</span>
+        {% endunless %}
         {% assign source_index = 0 %}
         {% for source in sources %}
           {% if source == event.source %}
@@ -113,6 +115,8 @@
           </div>
         </div>
         {% endif %}
+    {% endfor %}
+    {% assign day_cursor_epoch = day_cursor_epoch | plus: 86400 %}
   {% endfor %}
   {% endif %}
 
