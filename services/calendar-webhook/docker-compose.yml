@@ -1,0 +1,5 @@
+services:
+  calendar-webhook:
+    build: .
+    restart: unless-stopped
+    env_file: .env
