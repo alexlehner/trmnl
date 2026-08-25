@@ -1,0 +1,13 @@
+{
+  "name": "calendar-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetches an ICS calendar feed on an interval and POSTs it to a TRMNL plugin webhook URL.",
+  "main": "sync.js",
+  "scripts": {
+    "start": "node sync.js"
+  },
+  "dependencies": {
+    "node-ical": "^0.26.1"
+  }
+}
