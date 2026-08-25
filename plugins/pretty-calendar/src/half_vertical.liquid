@@ -2,7 +2,7 @@
   {% comment %} === HEADER: Month & Year === {% endcomment %}
   <div class="flex flex--row w--full value--small flex--left flex--center-y mb--4">
     <div class="">{{ current_month }}</div>
-    <div class="value--xsmall text--gray-30">{{ year }}</div>
+    <div class="value--xsmall">{{ year }}</div>
   </div>
 
   {% comment %} === DAY NAMES BAR === {% endcomment %}
@@ -10,7 +10,7 @@
     {% for i in (0..6) %}
     {% assign day_index = first_day | plus: i | modulo: 7 %}
     {% assign day_label = day_names_short[day_index] %}
-    <div class="col--span-1 text--center text--gray-30 flex flex--row flex--center-x">
+    <div class="col--span-1 text--center flex flex--row flex--center-x">
       {{ day_label }}
     </div>
     {% endfor %}
@@ -34,7 +34,7 @@
     {% endif %}
 
     <div class="col--span-1 flex flex--col">
-      <div class="rounded--full text--center aspect--1/1 h--10 {% if is_today == 'true' %}text--white{% elsif date < current_date %}text--gray-40{% endif %}"{% if is_today == 'true' %} style="background-color:#000;"{% endif %}>
+      <div class="rounded--full text--center aspect--1/1 h--10 {% if is_today == 'true' %}text--white{% endif %}"{% if is_today == 'true' %} style="background-color:#000;"{% endif %}>
         <div class="value--xsmall pt--1.5 pb--0">{{ day_num }}</div>
 
         {% if is_today == 'true' and event_count > 0 %}
@@ -128,7 +128,7 @@
                   {% assign end_timestamp = end_iso | date: "%s" | plus: 0 %}
                   {% assign total_days = end_timestamp | minus: start_timestamp | divided_by: 86400 %}
                   
-                  <div class="flex flex--between flex--row py--1 px--2 w--full bg--gray-75 rounded--xsmall text-stroke mb--1">
+                  <div class="flex flex--between flex--row py--1 px--2 w--full text--white rounded--xsmall mb--1" style="background-color:#000;">
                     {{ event.summary }}
                     {% if total_days > 1 %}
                       {% assign start_day = event_start_date | date: "%-d" %}
@@ -137,7 +137,7 @@
                       {% assign end_day = event_end_date | date: "%-d" %}
                       {% assign end_month_num = event_end_date | date: "%m" | plus: 0 %}
                       {% assign end_month = month_names_short[end_month_num] %}
-                      <span class="label--small">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
+                      <span class="label text--white">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
                     {% endif %}
                   </div>
                 {% endif %}
@@ -160,10 +160,10 @@
                   {% endif %}
                   
                   <div class="px--1 py--2 border--h-6 agenda-item value--xxsmall rounded--xsmall w--full">
-                    <div class="text--gray-30 label--small">{{ display_start }} &mdash; {{ display_end }}</div>
+                    <div class="label--small">{{ display_start }} &mdash; {{ display_end }}</div>
                     {{ event.summary }}
                     {% if show_event_descriptions and event.description != "" %}
-                      <div class="label--small text--gray-30">{{ event.description }}</div>
+                      <div class="label--small">{{ event.description | truncatewords: 12 }}</div>
                     {% endif %}
                   </div>
                 {% endif %}
@@ -200,7 +200,7 @@
             {% assign end_timestamp = end_iso | date: "%s" | plus: 0 %}
             {% assign total_days = end_timestamp | minus: start_timestamp | divided_by: 86400 %}
 
-            <div class="flex flex--between flex--row py--1 px--2 w--full bg--gray-75 rounded--xsmall text-stroke mb--1">
+            <div class="flex flex--between flex--row py--1 px--2 w--full text--white rounded--xsmall mb--1" style="background-color:#000;">
               {{ event.summary }}
               {% if total_days > 1 %}
               {% assign start_day = event_start_date | date: "%-d" %}
@@ -209,7 +209,7 @@
               {% assign end_day = event_end_date | date: "%-d" %}
               {% assign end_month_num = event_end_date | date: "%m" | plus: 0 %}
               {% assign end_month = month_names_short[end_month_num] %}
-              <span class="label--small">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
+              <span class="label text--white">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
               {% endif %}
             </div>
             {% endif %}
@@ -233,10 +233,10 @@
             {% endif %}
 
             <div class="px--1 py--2 border--h-6 agenda-item value--xxsmall rounded--xsmall w--full mb--1">
-              <div class="text--gray-30 label--small">{{ display_start }} &mdash; {{ display_end }}</div>
+              <div class="label--small">{{ display_start }} &mdash; {{ display_end }}</div>
               {{ event.summary }}
               {% if show_event_descriptions and event.description != "" %}
-              <div class="label--small text--gray-30">{{ event.description }}</div>
+              <div class="label--small">{{ event.description | truncatewords: 12 }}</div>
               {% endif %}
             </div>
             {% endif %}
@@ -306,7 +306,7 @@
                     {% assign start_timestamp = start_iso | date: "%s" | plus: 0 %}
                     {% assign end_timestamp = end_iso | date: "%s" | plus: 0 %}
                     {% assign total_days = end_timestamp | minus: start_timestamp | divided_by: 86400 %}
-                    <div class="flex flex--between flex--row py--1 px--2 w--full bg--gray-75 rounded--xsmall text-stroke mb--1">
+                    <div class="flex flex--between flex--row py--1 px--2 w--full text--white rounded--xsmall mb--1" style="background-color:#000;">
                       {{ event.summary }}
                       {% if total_days > 1 %}
                         {% assign start_day = event_start_date | date: "%-d" %}
@@ -315,7 +315,7 @@
                         {% assign end_day = event_end_date | date: "%-d" %}
                         {% assign end_month_num = event_end_date | date: "%m" | plus: 0 %}
                         {% assign end_month = month_names_short[end_month_num] %}
-                        <span class="label--small">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
+                        <span class="label text--white">{{ start_day }} {{ start_month }} - {{ end_day }} {{ end_month }}</span>
                       {% endif %}
                     </div>
                   {% else %}
@@ -326,10 +326,10 @@
                     {% assign display_end = end_epoch_local | date: "%-I:%M %p" %}
                     {% endif %}
                     <div class="px--1 py--2 border--h-6 agenda-item value--xxsmall rounded--xsmall w--full">
-                      <div class="text--gray-30 label--small">{{ display_start }} &mdash; {{ display_end }}</div>
+                      <div class="label--small">{{ display_start }} &mdash; {{ display_end }}</div>
                       {{ event.summary }}
                       {% if show_event_descriptions and event.description != "" %}
-                        <div class="label--small text--gray-30">{{ event.description }}</div>
+                        <div class="label--small">{{ event.description | truncatewords: 12 }}</div>
                       {% endif %}
                     </div>
                   {% endif %}
@@ -337,7 +337,7 @@
               {% endfor %}
               {% if section_event_count == 0 %}
                 <div class="flex flex--row w--full flex--left mb--1">
-                  <span class="label--small text--gray-30 text--left">No events</span>
+                  <span class="label--small text--left">No events</span>
                 </div>
               {% endif %}
             </div>

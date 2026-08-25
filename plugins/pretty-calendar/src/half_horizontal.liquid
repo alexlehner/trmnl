@@ -3,7 +3,7 @@
   {% comment %} === HEADER: Month & Year === {% endcomment %}
   <div class="flex flex--row w--full value--small lg:value flex--left flex--center-y p--2 mb--4 lg:mb--10">
     <div class="">{{ current_month }}</div>
-    <div class="text--gray-30">{{ year }}</div>
+    <div class="">{{ year }}</div>
   </div>
 
   {% comment %} === DAY NAMES BAR === {% endcomment %}
@@ -11,7 +11,7 @@
     {% for i in (0..6) %}
     {% assign day_index = first_day | plus: i | modulo: 7 %}
     {% assign day_label = day_names_short[day_index] %}
-    <div class="col--span-1 text--center text--gray-30 flex flex--row flex--center-x">
+    <div class="col--span-1 text--center flex flex--row flex--center-x">
       {{ day_label }}
     </div>
     {% endfor %}
@@ -35,7 +35,7 @@
     {% endif %}
 
     <div class="col--span-1 flex flex--col">
-      <div class="rounded--full text--center aspect--1/1 h--14 lg:h--24 {% if is_today == 'true' %}text--white{% elsif date < current_date %}text--gray-40{% endif %}"{% if is_today == 'true' %} style="background-color:#000;"{% endif %}>
+      <div class="rounded--full text--center aspect--1/1 h--14 lg:h--24 {% if is_today == 'true' %}text--white{% endif %}"{% if is_today == 'true' %} style="background-color:#000;"{% endif %}>
         <div class="value--small pt--3 lg:pt--4 pb--0.5">{{ day_num }}</div>
 
         {% if is_today == 'true' and event_count > 0 %}
